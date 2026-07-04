@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oneinbox-handoff"
+version = "0.1.0"
+description = "Emotion-confidence handoff layer for Japanese voice agents (OneInbox)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "OneInbox handoff prototype" }]
+dependencies = [
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    "pandas>=2.0",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "praat-parselmouth>=0.4.3",
+]
+
+[project.optional-dependencies]
+asr = ["faster-whisper>=1.0"]
+llm = ["torch>=2.1", "transformers>=4.44", "accelerate>=0.30", "sentence-transformers>=2.7"]
+gpu = ["bitsandbytes>=0.43"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["oneinbox_handoff*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
